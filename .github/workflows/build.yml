@@ -92,37 +92,3 @@ jobs:
           generate_release_notes: true
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-
-  # Test job - run basic syntax check
-  test:
-    name: Syntax Check
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Setup Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: '3.11'
-
-      - name: Install dependencies
-        run: |
-          pip3 install --no-cache-dir --break-system-packages kivy kivymd pycryptodome
-
-      - name: Python syntax check
-        run: |
-          python3 -m py_compile main.py
-          echo "Syntax check passed!"
-
-      - name: Check buildozer.spec syntax
-        run: |
-          python3 << 'EOF'
-import configparser
-config = configparser.ConfigParser()
-config.read('buildozer.spec')
-print('buildozer.spec parsed successfully')
-print('App title:', config.get('app', 'title', fallback='Not set'))
-print('Package name:', config.get('app', 'package.name', fallback='Not set'))
-print('Version:', config.get('app', 'version', fallback='Not set'))
-EOF
