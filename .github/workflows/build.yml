@@ -49,6 +49,13 @@ jobs:
           restore-keys: |
             ${{ runner.os }}-buildozer-
 
+      - name: Setup Android SDK licenses and tools
+        run: |
+          # Accept SDK licenses
+          yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses || true
+          # Install required platforms and tools (using stable versions)
+          $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager "platform-tools" "platforms;android-35" "build-tools;35.0.0" "ndk;25.2.9519653"
+
       - name: Build Debug APK
         run: |
           buildozer -v android debug
