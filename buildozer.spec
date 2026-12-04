@@ -34,8 +34,8 @@ version = 1.0.0
 # version.regex = __version__ = ['"](.*)['"]
 # version.filename = %(source.dir)s/main.py
 
-# (list) Application requirements - PINNED COMPATIBLE VERSIONS
-requirements = python3==3.11,kivy==2.3.0,kivymd==1.2.0,pycryptodome==3.19.0,requests==2.31.0,urllib3==2.1.0,certifi==2023.11.17,charset-normalizer==3.3.2,idna==3.6
+# (list) Application requirements - PINNED COMPATIBLE VERSIONS (except python3)
+requirements = python3,kivy==2.3.0,kivymd==1.2.0,pycryptodome==3.19.0,requests==2.31.0,urllib3==2.1.0,certifi==2023.11.17,charset-normalizer==3.3.2,idna==3.6
 
 # (str) Custom source folders for requirements
 # Sets custom source for any requirements with recipes
