@@ -59,13 +59,11 @@ jobs:
         run: |
           # Generate keystore for release build
           keytool -genkey -v -keystore release.keystore -alias tunneltools -keyalg RSA -keysize 2048 -validity 10000 -storepass ${{ secrets.KEYSTORE_PASSWORD }} -keypass ${{ secrets.KEYSTORE_PASSWORD }} -dname "CN=TunnelTools, OU=Development, O=WaledPro, L=Cairo, ST=Cairo, C=EG" 2>/dev/null || true
-
           # Update buildozer.spec for release
-          sed -i 's/#android.keystore =/android.keystore =/' buildozer.spec
-          sed -i "s/#android.keystore_password =/android.keystore_password = ${{ secrets.KEYSTORE_PASSWORD }}/" buildozer.spec
-          sed -i "s/#android.keystore_alias =/android.keystore_alias = tunneltools/" buildozer.spec
-          sed -i "s/#android.keystore_alias_password =/android.keystore_alias_password = ${{ secrets.KEYSTORE_PASSWORD }}/" buildozer.spec
-
+          sed -i 's|#android.keystore =|android.keystore =|' buildozer.spec
+          sed -i "s|#android.keystore_password =|android.keystore_password = ${{ secrets.KEYSTORE_PASSWORD }}|" buildozer.spec
+          sed -i "s|#android.keystore_alias =|android.keystore_alias = tunneltools|" buildozer.spec
+          sed -i "s|#android.keystore_alias_password =|android.keystore_alias_password = ${{ secrets.KEYSTORE_PASSWORD }}|" buildozer.spec
           buildozer -v android release
 
       - name: List artifacts
@@ -119,7 +117,7 @@ jobs:
 
       - name: Check buildozer.spec syntax
         run: |
-          python3 -c "
+          python3 << 'EOF'
 import configparser
 config = configparser.ConfigParser()
 config.read('buildozer.spec')
@@ -127,4 +125,4 @@ print('buildozer.spec parsed successfully')
 print('App title:', config.get('app', 'title', fallback='Not set'))
 print('Package name:', config.get('app', 'package.name', fallback='Not set'))
 print('Version:', config.get('app', 'version', fallback='Not set'))
-"
+EOF
