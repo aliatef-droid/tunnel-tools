@@ -49,16 +49,16 @@ jobs:
           restore-keys: |
             ${{ runner.os }}-buildozer-
 
-      - name: Setup Android SDK licenses and tools
+      - name: Accept Android SDK licenses and install tools
         run: |
-          # Accept SDK licenses
+          # Accept all SDK licenses
           yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses || true
-          # Install required platforms and tools (using stable versions)
+          # Install stable build tools and platforms
           $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager "platform-tools" "platforms;android-35" "build-tools;35.0.0" "ndk;25.2.9519653"
 
       - name: Build Debug APK
         run: |
-          buildozer -v android debug
+          yes | buildozer -v android debug
 
       - name: Build Release APK
         if: github.event_name == 'release' || github.event_name == 'workflow_dispatch'
@@ -70,7 +70,7 @@ jobs:
           sed -i "s|#android.keystore_password =|android.keystore_password = ${{ secrets.KEYSTORE_PASSWORD }}|" buildozer.spec
           sed -i "s|#android.keystore_alias =|android.keystore_alias = tunneltools|" buildozer.spec
           sed -i "s|#android.keystore_alias_password =|android.keystore_alias_password = ${{ secrets.KEYSTORE_PASSWORD }}|" buildozer.spec
-          buildozer -v android release
+          yes | buildozer -v android release
 
       - name: List artifacts
         run: ls -la bin/

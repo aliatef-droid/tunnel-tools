@@ -122,7 +122,7 @@ android.private_storage = True
 #android.skip_update = False
 
 # (bool) If True, then automatically accept SDK licenses
-#android.accept_sdk_license = False
+android.accept_sdk_license = True
 
 # (str) Android entry point, default is ok for Kivy-based app
 #android.entrypoint = org.kivy.android.PythonActivity
@@ -136,26 +136,6 @@ android.private_storage = True
 #android.extra_manifest_xml = %(source.dir)s/extra_manifest.xml
 
 # (str) Extra xml to write directly inside the <manifest><application> tag of AndroidManifest.xml
-#android.extra_application_xml = %(source.dir)s/extra_application.xml
-
-# (str) Full name including package path of the Java class that implements Android Service
-# Use that parameter together with android.service_entry_point
-#android.service_class_name = org.kivy.android.PythonService
-
-# (str) Android Service entry point, default is ok for Kivy-based app
-#android.service_entry_point = org.kivy.android.PythonService
-
-# (str) Python for android branch to use, if not master you can try: develop, 2023.07.04, etc.
-#android.p4a_branch = master
-
-# (str) OUYA Console category. Should be one of game or app
-# If you don't specify, it will be set to app
-#android.ouya_category = app
-
-# (str) Filename of OUYA Console icon. It must be a 732x412 png image.
-#android.ouya_icon.filename = %(source.dir)s/OUYA_icon.png
-
-# (str) XML to include in the AndroidManifest.xml <application> tag
 android.extra_application_xml = <meta-data android:name="android.max_aspect" android:value="2.1" />
 
 # (list) List of Java .jar files to add to the libs so that pyjnius can access
@@ -282,8 +262,6 @@ log_level = 2
 #data/audio/*.wav
 #data/images/original/*
 #
-
-
 #    -----------------------------------------------------------------------------
 #    Profiles
 #
