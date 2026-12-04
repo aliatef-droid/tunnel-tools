@@ -11,7 +11,7 @@ jobs:
   build:
     name: Build APK
     runs-on: ubuntu-22.04
-    timeout-minutes: 60
+    timeout-minutes: 90
 
     steps:
       - name: Checkout repository
@@ -36,10 +36,10 @@ jobs:
             tk-dev uuid-dev wget curl ca-certificates \
             autoconf automake libtool pkg-config m4
 
-      - name: Install buildozer
+      - name: Install buildozer (pinned version)
         run: |
           python3 -m pip install --upgrade pip
-          pip3 install --no-cache-dir buildozer cython
+          pip3 install --no-cache-dir buildozer==1.5.0 cython
 
       - name: Cache buildozer
         uses: actions/cache@v4
