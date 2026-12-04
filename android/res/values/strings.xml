@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Tunnel Tools</string>
+    <string name="app_name_ar">أدوات التانل</string>
+    <string name="app_description">فك تشفير روابط NM وتطبيقات التانل</string>
+    <string name="app_description_ar">تطبيق متكامل لفك تشفير روابط NM وتطبيقات التانل</string>
+</resources>
