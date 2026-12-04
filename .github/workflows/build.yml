@@ -23,6 +23,12 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
 
+      - name: Setup Python 3.11 (required for Kivy 2.3.0 compatibility)
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+
       - name: Install system dependencies
         run: |
           sudo apt-get update
