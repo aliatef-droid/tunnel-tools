@@ -10,7 +10,7 @@ on:
 jobs:
   build:
     name: Build APK
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-22.04
     timeout-minutes: 60
 
     steps:
@@ -33,7 +33,8 @@ jobs:
             zlib1g-dev libncurses5-dev libbz2-dev \
             libreadline-dev libgdbm-dev libdb-dev \
             libexpat1-dev liblzma-dev libncursesw5-dev \
-            tk-dev uuid-dev wget curl ca-certificates
+            tk-dev uuid-dev wget curl ca-certificates \
+            autoconf automake libtool pkg-config m4
 
       - name: Install buildozer
         run: |
